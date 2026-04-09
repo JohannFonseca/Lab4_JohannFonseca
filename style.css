@@ -159,17 +159,28 @@ body {
     "header  header  header"
     "nav     article aside"
     "footer  footer  footer";
-  outline: 3px solid #2d6a4f; /* outline para que no afecte el tamaño */
+  gap: 3px; /* lineas blancas entre celdas */
+  background: #fff; /* el fondo blanco se ve por el gap y hace las lineas */
+  border: 3px solid #fff;
+  outline: 3px solid #2d6a4f;
   min-height: 300px;
   overflow: hidden;
 }
 
-/* header nav aside y footer en verde, distinto al ejercicio 1 */
+/* header nav y aside en verde oscuro */
 .grid-header,
 .grid-nav,
-.grid-aside,
+.grid-aside {
+  background: #2d6a4f;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 12px 14px;
+}
+
+/* footer un verde un poco mas oscuro para diferenciarlo */
 .grid-footer {
-  background: #2d6a4f; /* verde oscuro, se ve diferente al azul de arriba */
+  background: #1b4332; /* mas oscuro que el resto */
   color: #fff;
   font-weight: bold;
   font-size: 1.1rem;
