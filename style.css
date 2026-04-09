@@ -1,21 +1,18 @@
-/* ============================================================
-   RESET Y BASE
-   ============================================================ */
+/* reset de siempre, sin esto todo queda pegado */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* fuente y fondo general */
 body {
   font-family: Arial, Helvetica, sans-serif;
   background: #f4f4f4;
   color: #333;
 }
 
-/* ============================================================
-   ENCABEZADO DEL LAB
-   ============================================================ */
+/* encabezado del lab, esto va hasta arriba */
 .lab-header {
   background: #1a3a6b;
   color: #fff;
@@ -33,15 +30,14 @@ body {
   opacity: 0.85;
 }
 
-/* ============================================================
-   SECCIÓN DE EJERCICIO (contenedor de cada uno)
-   ============================================================ */
+/* cada ejercicio tiene su propio espacio */
 .ejercicio {
   max-width: 960px;
   margin: 40px auto;
   padding: 0 16px;
 }
 
+/* titulo de cada ejercicio con la linea azul a la izquierda */
 .ejercicio-titulo {
   font-size: 1.25rem;
   margin-bottom: 6px;
@@ -49,6 +45,7 @@ body {
   padding-left: 10px;
 }
 
+/* descripcion chiquita abajo del titulo */
 .ejercicio-desc {
   font-size: 0.88rem;
   color: #666;
@@ -56,10 +53,11 @@ body {
 }
 
 /* ============================================================
-   EJERCICIO 1 — FLEXBOX
+   ejercicio 1 — flexbox
+   esto es el de fixture sa con los cuadros a b c d e
    ============================================================ */
 
-/* Barra "Fixture SA" */
+/* barrita gris con el nombre "fixture sa" */
 .fixture-nav {
   background: #9e9e9e;
   color: #222;
@@ -69,7 +67,7 @@ body {
   border: 1px solid #bbb;
 }
 
-/* Contenedor principal con flex */
+/* aca va el flex, wrap para que baje cuando no cabe */
 .contenedor-principal {
   display: flex;
   flex-wrap: wrap;
@@ -77,7 +75,7 @@ body {
   border-top: none;
 }
 
-/* Estilo base de cada bloque */
+/* estilo base para todos los bloques */
 .bloque {
   display: flex;
   align-items: center;
@@ -90,101 +88,104 @@ body {
   background: #ffffff;
 }
 
-/* --- Desktop: fila 1 (A 2/3 + B 1/3) --- */
+/* a ocupa el doble que b en la primera fila */
 .bloque-a {
-  flex: 2 1 0;   /* ocupa 2 partes de la fila */
-  min-width: 200px;
+  flex: 2 1 40%;
 }
 
+/* b ocupa la mitad de a */
 .bloque-b {
-  flex: 1 1 0;   /* ocupa 1 parte de la fila */
-  min-width: 120px;
+  flex: 1 1 20%;
 }
 
-/* --- Desktop: fila 2 (C | D | E iguales) --- */
+/* c d e se reparten igual en la segunda fila */
 .bloque-c,
 .bloque-d,
 .bloque-e {
-  flex: 1 1 0;
-  min-width: 100px;
+  flex: 1 1 30%;
 }
 
 /* ============================================================
-   EJERCICIO 1 — RESPONSIVO MÓVIL  (<= 600px)
-   Orden móvil: B (solo) → C–D (juntos) → E (solo)
-   A se oculta para replicar exactamente el wireframe
+   ejercicio 1 — movil
+   en movil: b solo arriba, c y d juntos, e abajo
+   a desaparece porque el wireframe no lo muestra
    ============================================================ */
 @media (max-width: 600px) {
 
-  /* B: ancho completo, primero */
+  /* b va primero y ocupa todo el ancho */
   .bloque-b {
     order: 1;
     flex: 1 1 100%;
     min-height: 160px;
   }
 
-  /* C y D: en la misma fila, mitad cada uno */
+  /* c a la izquierda */
   .bloque-c {
     order: 2;
     flex: 1 1 50%;
   }
 
+  /* d a la derecha de c */
   .bloque-d {
     order: 3;
     flex: 1 1 50%;
   }
 
-  /* E: ancho completo, último */
+  /* e hasta abajo solo */
   .bloque-e {
     order: 4;
     flex: 1 1 100%;
   }
 
-  /* A: se oculta en móvil tal como muestra el wireframe */
+  /* a no aparece en movil */
   .bloque-a {
     display: none;
   }
 }
 
 /* ============================================================
-   EJERCICIO 2 — CSS GRID
+   ejercicio 2 — css grid
+   distinto color al ejercicio 1 para que se diferencien
+   use verde oscuro porque se ve bien y no es lo mismo de arriba
    ============================================================ */
+
+/* contenedor grid con 3 columnas */
 .grid-layout {
   display: grid;
-  /* 3 columnas: nav angosta | article amplio | aside angosta */
+  /* nav angosta | article grande | aside angosta */
   grid-template-columns: 1fr 3fr 1fr;
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
     "header  header  header"
     "nav     article aside"
     "footer  footer  footer";
-  border: 3px solid #1a7fc1;
+  border: 3px solid #2d6a4f; /* borde verde para diferenciarlo */
   min-height: 300px;
 }
 
-/* Colores del wireframe: azul para secciones semánticas */
+/* header nav aside y footer en verde, distinto al ejercicio 1 */
 .grid-header,
 .grid-nav,
 .grid-aside,
 .grid-footer {
-  background: #1a7fc1;
+  background: #2d6a4f; /* verde oscuro, se ve diferente al azul de arriba */
   color: #fff;
   font-weight: bold;
   font-size: 1.1rem;
   padding: 12px 14px;
 }
 
-/* Article en gris claro */
+/* article en verde clarito para que destaque igual */
 .grid-article {
-  background: #c0c0c0;
-  color: #333;
+  background: #b7e4c7; /* verde palido, como el gris pero en verde */
+  color: #1b4332;
   font-size: 1.1rem;
   font-weight: bold;
   padding: 14px;
   min-height: 200px;
 }
 
-/* Posiciones grid */
+/* cada elemento sabe donde va gracias a grid-area */
 .grid-header  { grid-area: header; }
 .grid-nav     { grid-area: nav; }
 .grid-article { grid-area: article; }
@@ -192,13 +193,13 @@ body {
 .grid-footer  { grid-area: footer; }
 
 /* ============================================================
-   EJERCICIO 2 — RESPONSIVO MÓVIL (<= 600px)
-   Orden: header → article → nav → aside → footer
+   ejercicio 2 — movil
+   una columna, el article sale primero
    ============================================================ */
 @media (max-width: 600px) {
 
+  /* todo en una sola columna */
   .grid-layout {
-    /* Una sola columna */
     grid-template-columns: 1fr;
     grid-template-areas:
       "header"
@@ -208,15 +209,13 @@ body {
       "footer";
   }
 
-  /* article sigue gris */
+  /* article un poco mas chico en movil */
   .grid-article {
     min-height: 160px;
   }
 }
 
-/* ============================================================
-   PIE DE PÁGINA DEL LAB
-   ============================================================ */
+/* pie de pagina del lab */
 .lab-footer {
   background: #1a3a6b;
   color: #fff;

@@ -5,80 +5,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- SEO -->
+  <!-- esto es para que google lo encuentre o algo asi -->
   <meta name="description" content="Lab 4 - Diseño responsivo con Flexbox y CSS Grid. Ejercicio 1 y Ejercicio 2. Johann Fonseca.">
   <title>Lab 4 - Johann Fonseca</title>
 
-  <!-- Estilos -->
+  <!-- el css esta en otro archivo, lo llamo aca -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- ===== ENCABEZADO DEL LABORATORIO ===== -->
+  <!-- encabezado de todo el lab -->
   <header class="lab-header">
     <h1>Laboratorio 4 — Diseño Responsivo</h1>
     <p>Flexbox &amp; CSS Grid · HTML y CSS</p>
   </header>
 
-  <!-- ================================================================
-       EJERCICIO 1 — Layout con Flexbox (Fixture SA)
-       Desktop : fila 1 → A (2/3) | B (1/3)   fila 2 → C | D | E
-       Móvil   : B solo | C–D juntos | E solo
-  ================================================================ -->
+  <!-- ===================================================
+       ejercicio 1 — flexbox (fixture sa)
+       en desktop: fila1 = a y b, fila2 = c d e
+       en movil: b solo, c y d juntos, e solo (a desaparece)
+  ==================================================== -->
   <section class="ejercicio" id="ejercicio1">
     <h2 class="ejercicio-titulo">Ejercicio 1 — Flexbox</h2>
     <p class="ejercicio-desc">Layout responsivo: en escritorio A y B comparten la primera fila; C, D y E la segunda. En móvil se reorganizan con orden cambiado.</p>
 
-    <!-- Navbar de "Fixture SA" -->
+    <!-- barrita gris de "fixture sa" arriba del contenedor -->
     <nav class="fixture-nav">Fixture SA</nav>
 
-    <!-- Contenedor principal del ejercicio 1 -->
+    <!-- contenedor flex, aca van todos los bloques -->
     <div class="contenedor-principal" id="contenedorPrincipal">
 
-      <!-- Fila 1 desktop: A y B -->
-      <!-- En móvil: B aparece primero gracias a order -->
+      <!-- estos dos van en la fila de arriba en desktop -->
       <div class="bloque bloque-a" id="bloqueA">A</div>
       <div class="bloque bloque-b" id="bloqueB">B</div>
 
-      <!-- Fila 2 desktop: C, D y E -->
+      <!-- estos tres van en la fila de abajo en desktop -->
       <div class="bloque bloque-c" id="bloqueC">C</div>
       <div class="bloque bloque-d" id="bloqueD">D</div>
       <div class="bloque bloque-e" id="bloqueE">E</div>
 
     </div>
-    <!-- fin contenedor-principal -->
+    <!-- fin del flex -->
 
   </section>
 
-  <!-- ================================================================
-       EJERCICIO 2 — Layout semántico con CSS Grid
-       Desktop : header | (nav + article + aside) | footer
-       Móvil   : header | article | nav | aside | footer
-  ================================================================ -->
+  <!-- ===================================================
+       ejercicio 2 — css grid (el semantico)
+       desktop: header arriba, nav article aside en medio, footer abajo
+       movil: se apilan todos, article sale primero que nav
+  ==================================================== -->
   <section class="ejercicio" id="ejercicio2">
     <h2 class="ejercicio-titulo">Ejercicio 2 — CSS Grid</h2>
     <p class="ejercicio-desc">Layout semántico: en escritorio nav, article y aside van en columnas. En móvil se apilan con article primero.</p>
 
-    <!-- Layout semántico -->
+    <!-- grid container, las areas estan definidas en el css -->
     <div class="grid-layout" id="gridLayout">
 
+      <!-- esto va arriba de todo, ocupa las 3 columnas -->
       <header class="grid-header" id="gridHeader">header</header>
 
+      <!-- columna izquierda -->
       <nav class="grid-nav" id="gridNav">nav</nav>
 
+      <!-- columna del medio, la mas grande -->
       <article class="grid-article" id="gridArticle">article</article>
 
+      <!-- columna derecha -->
       <aside class="grid-aside" id="gridAside">aside</aside>
 
+      <!-- esto va abajo de todo, igual que el header ocupa todo -->
       <footer class="grid-footer" id="gridFooter">footer</footer>
 
     </div>
-    <!-- fin grid-layout -->
+    <!-- fin del grid -->
 
   </section>
 
-  <!-- ===== PIE DE PÁGINA ===== -->
+  <!-- pie de pagina con mi nombre -->
   <footer class="lab-footer">
     <p>Johann Fonseca &mdash; Laboratorio 4 &mdash; Diseño Responsivo con Flexbox y Grid</p>
   </footer>
