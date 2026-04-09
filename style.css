@@ -88,17 +88,17 @@ body {
   background: #ffffff;
 }
 
-/* a ocupa el doble que b en la primera fila */
+/* a ocupa 2/3 de la primera fila */
 .bloque-a {
-  flex: 2 1 40%;
+  flex: 2 1 60%; /* 60% para que no quepa en la misma fila que c d e */
 }
 
-/* b ocupa la mitad de a */
+/* b ocupa 1/3, junto con a llenan la fila 1 */
 .bloque-b {
-  flex: 1 1 20%;
+  flex: 1 1 30%;
 }
 
-/* c d e se reparten igual en la segunda fila */
+/* c d e cada uno ocupa 1/3, llenan la fila 2 */
 .bloque-c,
 .bloque-d,
 .bloque-e {
@@ -159,8 +159,9 @@ body {
     "header  header  header"
     "nav     article aside"
     "footer  footer  footer";
-  border: 3px solid #2d6a4f; /* borde verde para diferenciarlo */
+  outline: 3px solid #2d6a4f; /* outline para que no afecte el tamaño */
   min-height: 300px;
+  overflow: hidden;
 }
 
 /* header nav aside y footer en verde, distinto al ejercicio 1 */
