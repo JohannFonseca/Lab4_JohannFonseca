@@ -1,0 +1,227 @@
+/* ============================================================
+   RESET Y BASE
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+}
+
+/* ============================================================
+   ENCABEZADO DEL LAB
+   ============================================================ */
+.lab-header {
+  background: #1a3a6b;
+  color: #fff;
+  text-align: center;
+  padding: 24px 16px 20px;
+}
+
+.lab-header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.lab-header p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   SECCIÓN DE EJERCICIO (contenedor de cada uno)
+   ============================================================ */
+.ejercicio {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.ejercicio-titulo {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+  border-left: 4px solid #1a3a6b;
+  padding-left: 10px;
+}
+
+.ejercicio-desc {
+  font-size: 0.88rem;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+/* ============================================================
+   EJERCICIO 1 — FLEXBOX
+   ============================================================ */
+
+/* Barra "Fixture SA" */
+.fixture-nav {
+  background: #9e9e9e;
+  color: #222;
+  font-weight: bold;
+  padding: 10px 16px;
+  font-size: 1rem;
+  border: 1px solid #bbb;
+}
+
+/* Contenedor principal con flex */
+.contenedor-principal {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #bbb;
+  border-top: none;
+}
+
+/* Estilo base de cada bloque */
+.bloque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #333;
+  border: 1px solid #bbb;
+  min-height: 120px;
+  background: #ffffff;
+}
+
+/* --- Desktop: fila 1 (A 2/3 + B 1/3) --- */
+.bloque-a {
+  flex: 2 1 0;   /* ocupa 2 partes de la fila */
+  min-width: 200px;
+}
+
+.bloque-b {
+  flex: 1 1 0;   /* ocupa 1 parte de la fila */
+  min-width: 120px;
+}
+
+/* --- Desktop: fila 2 (C | D | E iguales) --- */
+.bloque-c,
+.bloque-d,
+.bloque-e {
+  flex: 1 1 0;
+  min-width: 100px;
+}
+
+/* ============================================================
+   EJERCICIO 1 — RESPONSIVO MÓVIL  (<= 600px)
+   Orden móvil: B (solo) → C–D (juntos) → E (solo)
+   A se oculta para replicar exactamente el wireframe
+   ============================================================ */
+@media (max-width: 600px) {
+
+  /* B: ancho completo, primero */
+  .bloque-b {
+    order: 1;
+    flex: 1 1 100%;
+    min-height: 160px;
+  }
+
+  /* C y D: en la misma fila, mitad cada uno */
+  .bloque-c {
+    order: 2;
+    flex: 1 1 50%;
+  }
+
+  .bloque-d {
+    order: 3;
+    flex: 1 1 50%;
+  }
+
+  /* E: ancho completo, último */
+  .bloque-e {
+    order: 4;
+    flex: 1 1 100%;
+  }
+
+  /* A: se oculta en móvil tal como muestra el wireframe */
+  .bloque-a {
+    display: none;
+  }
+}
+
+/* ============================================================
+   EJERCICIO 2 — CSS GRID
+   ============================================================ */
+.grid-layout {
+  display: grid;
+  /* 3 columnas: nav angosta | article amplio | aside angosta */
+  grid-template-columns: 1fr 3fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header  header  header"
+    "nav     article aside"
+    "footer  footer  footer";
+  border: 3px solid #1a7fc1;
+  min-height: 300px;
+}
+
+/* Colores del wireframe: azul para secciones semánticas */
+.grid-header,
+.grid-nav,
+.grid-aside,
+.grid-footer {
+  background: #1a7fc1;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 12px 14px;
+}
+
+/* Article en gris claro */
+.grid-article {
+  background: #c0c0c0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: bold;
+  padding: 14px;
+  min-height: 200px;
+}
+
+/* Posiciones grid */
+.grid-header  { grid-area: header; }
+.grid-nav     { grid-area: nav; }
+.grid-article { grid-area: article; }
+.grid-aside   { grid-area: aside; }
+.grid-footer  { grid-area: footer; }
+
+/* ============================================================
+   EJERCICIO 2 — RESPONSIVO MÓVIL (<= 600px)
+   Orden: header → article → nav → aside → footer
+   ============================================================ */
+@media (max-width: 600px) {
+
+  .grid-layout {
+    /* Una sola columna */
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "article"
+      "nav"
+      "aside"
+      "footer";
+  }
+
+  /* article sigue gris */
+  .grid-article {
+    min-height: 160px;
+  }
+}
+
+/* ============================================================
+   PIE DE PÁGINA DEL LAB
+   ============================================================ */
+.lab-footer {
+  background: #1a3a6b;
+  color: #fff;
+  text-align: center;
+  padding: 18px 16px;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}

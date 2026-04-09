@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <meta name="description" content="Lab 4 - Diseño responsivo con Flexbox y CSS Grid. Ejercicio 1 y Ejercicio 2. Johann Fonseca.">
+  <title>Lab 4 - Johann Fonseca</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== ENCABEZADO DEL LABORATORIO ===== -->
+  <header class="lab-header">
+    <h1>Laboratorio 4 — Diseño Responsivo</h1>
+    <p>Flexbox &amp; CSS Grid · HTML y CSS</p>
+  </header>
+
+  <!-- ================================================================
+       EJERCICIO 1 — Layout con Flexbox (Fixture SA)
+       Desktop : fila 1 → A (2/3) | B (1/3)   fila 2 → C | D | E
+       Móvil   : B solo | C–D juntos | E solo
+  ================================================================ -->
+  <section class="ejercicio" id="ejercicio1">
+    <h2 class="ejercicio-titulo">Ejercicio 1 — Flexbox</h2>
+    <p class="ejercicio-desc">Layout responsivo: en escritorio A y B comparten la primera fila; C, D y E la segunda. En móvil se reorganizan con orden cambiado.</p>
+
+    <!-- Navbar de "Fixture SA" -->
+    <nav class="fixture-nav">Fixture SA</nav>
+
+    <!-- Contenedor principal del ejercicio 1 -->
+    <div class="contenedor-principal" id="contenedorPrincipal">
+
+      <!-- Fila 1 desktop: A y B -->
+      <!-- En móvil: B aparece primero gracias a order -->
+      <div class="bloque bloque-a" id="bloqueA">A</div>
+      <div class="bloque bloque-b" id="bloqueB">B</div>
+
+      <!-- Fila 2 desktop: C, D y E -->
+      <div class="bloque bloque-c" id="bloqueC">C</div>
+      <div class="bloque bloque-d" id="bloqueD">D</div>
+      <div class="bloque bloque-e" id="bloqueE">E</div>
+
+    </div>
+    <!-- fin contenedor-principal -->
+
+  </section>
+
+  <!-- ================================================================
+       EJERCICIO 2 — Layout semántico con CSS Grid
+       Desktop : header | (nav + article + aside) | footer
+       Móvil   : header | article | nav | aside | footer
+  ================================================================ -->
+  <section class="ejercicio" id="ejercicio2">
+    <h2 class="ejercicio-titulo">Ejercicio 2 — CSS Grid</h2>
+    <p class="ejercicio-desc">Layout semántico: en escritorio nav, article y aside van en columnas. En móvil se apilan con article primero.</p>
+
+    <!-- Layout semántico -->
+    <div class="grid-layout" id="gridLayout">
+
+      <header class="grid-header" id="gridHeader">header</header>
+
+      <nav class="grid-nav" id="gridNav">nav</nav>
+
+      <article class="grid-article" id="gridArticle">article</article>
+
+      <aside class="grid-aside" id="gridAside">aside</aside>
+
+      <footer class="grid-footer" id="gridFooter">footer</footer>
+
+    </div>
+    <!-- fin grid-layout -->
+
+  </section>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="lab-footer">
+    <p>Johann Fonseca &mdash; Laboratorio 4 &mdash; Diseño Responsivo con Flexbox y Grid</p>
+  </footer>
+
+</body>
+
+</html>
